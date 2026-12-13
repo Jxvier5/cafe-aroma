@@ -1,4 +1,4 @@
-# ☕ Café Aroma
+# Café Aroma
 
 Sistema web para una cafetería-panadería: los clientes navegan el menú, personalizan productos, arman su carrito y envían el pedido; el personal gestiona la cola en tiempo real y el administrador controla productos, equipo, métricas y registros.
 
