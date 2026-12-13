@@ -1,70 +1,59 @@
-# // repositories/producto.py
-from typing import Optional, List
+# repositories/producto.py
+from typing import List, Optional
 from sqlalchemy.orm import Session
 from models.producto import ProductoModel
 from schemas.producto import ProductoCreate
 
+CAMPOS_EDITABLES = {"Nombre", "Descripcion", "Precio", "Categoria", "Disponible", "Cantidad"}
+
+
 class ProductoRepository:
-    
-    @classmethod
-    def obtener_todos(cls, db: Session) -> List[ProductoModel]:
-        return db.query(ProductoModel).all()
 
     @classmethod
     def obtener_por_id(cls, db: Session, producto_id: int) -> Optional[ProductoModel]:
         return db.query(ProductoModel).filter(ProductoModel.id == producto_id).first()
 
     @classmethod
-    def obtener_con_filtros(
-        cls, 
-        db: Session, 
-        busqueda: Optional[str] = None, 
-        categoria: Optional[str] = None, 
-        solo_disponibles: Optional[bool] = None
-    ) -> List[ProductoModel]:
-        query = db.query(ProductoModel)
-
+    def obtener_con_filtros(cls, db: Session, busqueda: Optional[str] = None,
+                            categoria: Optional[str] = None,
+                            solo_disponibles: Optional[bool] = None) -> List[ProductoModel]:
+        q = db.query(ProductoModel)
         if busqueda:
-            query = query.filter(ProductoModel.Nombre.ilike(f"%{busqueda}%"))
+            q = q.filter(ProductoModel.Nombre.ilike(f"%{busqueda}%"))
         if categoria:
-            query = query.filter(ProductoModel.Categoria.ilike(categoria))
+            q = q.filter(ProductoModel.Categoria.ilike(categoria))
         if solo_disponibles is True:
-            query = query.filter(ProductoModel.Disponible == True, ProductoModel.Cantidad > 0)
+            q = q.filter(ProductoModel.Disponible == True, ProductoModel.Cantidad > 0)  # noqa: E712
         elif solo_disponibles is False:
-            query = query.filter(ProductoModel.Disponible == False)
-
-        return query.all()
+            q = q.filter(ProductoModel.Disponible == False)  # noqa: E712
+        return q.order_by(ProductoModel.Categoria, ProductoModel.Nombre).all()
 
     @classmethod
-    def crear(cls, db: Session, producto_data: ProductoCreate) -> ProductoModel:
-        db_producto = ProductoModel(
-            Nombre=producto_data.Nombre,
-            Precio=producto_data.Precio,
-            Categoria=producto_data.Categoria,
-            Disponible=producto_data.Disponible,
-            Foto=producto_data.Foto
+    def crear(cls, db: Session, data: ProductoCreate) -> ProductoModel:
+        producto = ProductoModel(
+            Nombre=data.Nombre, Descripcion=data.Descripcion, Precio=data.Precio,
+            Categoria=data.Categoria, Cantidad=data.Cantidad,
+            Disponible=bool(data.Disponible and data.Cantidad > 0),
         )
-        db.add(db_producto)
-        db.commit()
-        db.refresh(db_producto)
-        return db_producto
-
-    @classmethod
-    def actualizar(cls, db: Session, producto: ProductoModel, datos_nuevos: dict) -> ProductoModel:
-        for llave, valor in datos_nuevos.items():
-            if hasattr(producto, llave):
-                setattr(producto, llave, valor)
-
-        if producto.Cantidad == 0:
-            producto.Disponible = False
-
+        db.add(producto)
         db.commit()
         db.refresh(producto)
         return producto
 
     @classmethod
-    def actualizar_foto(cls, db: Session, producto: ProductoModel, url_foto: str) -> ProductoModel:
-        producto.Foto = url_foto
+    def actualizar(cls, db: Session, producto: ProductoModel, datos: dict) -> ProductoModel:
+        for k, v in datos.items():
+            if k in CAMPOS_EDITABLES:
+                setattr(producto, k, v)
+        if producto.Cantidad <= 0:          # regla de negocio: sin stock = no disponible
+            producto.Disponible = False
+        db.commit()
+        db.refresh(producto)
+        return producto
+
+    @classmethod
+    def actualizar_foto(cls, db: Session, producto: ProductoModel, url: str) -> ProductoModel:
+        producto.Foto = url
         db.commit()
         db.refresh(producto)
         return producto

@@ -5,19 +5,10 @@ import Button from '../ui/Button';
 import Select from '../ui/Select';
 import OrderDetailsModal from './OrderDetailsModal';
 import { useOrderTable } from '../../hooks/useOrderTable';
+import { SIGUIENTES, ICONO_ESTADO, varianteEstado } from '../../utils/estados';
 
 export default function OrderTable({ pedidos, onPedidoActualizado }) {
   const { state, actions } = useOrderTable(pedidos, onPedidoActualizado);
-
-  const obtenerVarianteEstado = (estado) => {
-    switch (estado?.toLowerCase()) {
-      case 'listo':
-      case 'entregado': return 'success';
-      case 'preparando': return 'warning';
-      case 'cancelado': return 'danger';
-      default: return 'default';
-    }
-  };
 
   const formatearFecha = (fechaISO) => {
     if (!fechaISO) return 'Sin fecha';
@@ -32,8 +23,8 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
       <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gray-50/50">
         <h3 className="font-semibold text-gray-700">Últimas Transacciones</h3>
 
-        <div className="flex items-center gap-2 h-10">
-          <div className="relative shadow-sm w-64 h-full">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div className="relative shadow-sm w-full sm:w-64 h-10">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">🔍</span>
             <input
               type="text"
@@ -47,7 +38,7 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
           <select
             value={state.estadoSeleccionado}
             onChange={(e) => actions.setEstadoSeleccionado(e.target.value)}
-            className="h-full px-3 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium transition-colors focus:outline-none focus:border-[#4a3728] cursor-pointer"
+            className="h-10 px-3 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium transition-colors focus:outline-none focus:border-[#4a3728] cursor-pointer"
           >
             <option value="Activos">🔥 Pedidos Activos (Cola)</option>
             <option value="Todos">📋 Todos los Pedidos</option>
@@ -89,7 +80,7 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
                   <td className="py-4 px-6 text-gray-400">{formatearFecha(pedido.Fecha)}</td>
                   <td className="py-4 px-6 font-semibold text-gray-700">${parseFloat(pedido.PrecioTotal || 0).toFixed(2)}</td>
                   <td className="py-4 px-6">
-                    <Badge variant={obtenerVarianteEstado(pedido.Estado)}>{pedido.Estado || 'Pendiente'}</Badge>
+                    <Badge variant={varianteEstado(pedido.Estado)}>{pedido.Estado || 'Pendiente'}</Badge>
                   </td>
                   <td className="py-4 px-6 text-center relative">
                     <button
@@ -164,11 +155,12 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
                 value={state.nuevoEstado}
                 onChange={(e) => actions.setNuevoEstado(e.target.value)}
               >
-                <option value="Pendiente">⏳ Pendiente</option>
-                <option value="Preparando">👨‍🍳 Preparando</option>
-                <option value="Listo">☕ Listo</option>
-                <option value="Entregado">✅ Entregado</option>
-                <option value="Cancelado">❌ Cancelado</option>
+                <option value={state.pedidoSeleccionado.Estado}>
+                  {ICONO_ESTADO[state.pedidoSeleccionado.Estado]} {state.pedidoSeleccionado.Estado} (actual)
+                </option>
+                {(SIGUIENTES[state.pedidoSeleccionado.Estado] || []).map((e) => (
+                  <option key={e} value={e}>{ICONO_ESTADO[e]} {e}</option>
+                ))}
               </Select>
             </div>
 

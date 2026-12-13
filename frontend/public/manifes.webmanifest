@@ -1,0 +1,9 @@
+{
+  "name": "Café Aroma",
+  "short_name": "Aroma",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5F2",
+  "theme_color": "#6F4E37",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

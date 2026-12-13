@@ -1,8 +1,11 @@
 // src/components/layout/Sidebar/SidebarUserMenu.jsx
+import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect, useCallback } from 'react';
 import { obtenerPerfil, formatearUrlImagen } from '../../../services/perfil';
 
-export default function SidebarUserMenu({ setVistaActual, onLogout }) {
+export default function SidebarUserMenu({ perfilPath = '/perfil', onLogout }) {  
+  const navigate = useNavigate();
+
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [fotoUrl, setFotoUrl] = useState('');
   
@@ -72,7 +75,7 @@ export default function SidebarUserMenu({ setVistaActual, onLogout }) {
         <div className="absolute bottom-16 left-4 right-4 bg-white border border-gray-200 rounded-xl shadow-xl p-1.5 z-50 transition-all">
           <button 
             onClick={() => {
-              if (setVistaActual) setVistaActual('perfil');
+              navigate(perfilPath);              
               setMenuAbierto(false);
             }}
             className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-600 hover:bg-gray-50 rounded-lg transition-colors text-left cursor-pointer font-medium"

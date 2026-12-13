@@ -1,41 +1,50 @@
-# // schemas/pedido.py
-from pydantic import BaseModel, Field
-from typing import List, Optional
-from datetime import datetime
-from decimal import Decimal
+# schemas/pedido.py
+from datetime import datetime, timezone
+from typing import List, Literal, Optional
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
+
 
 class DetallePedidoCreate(BaseModel):
-    Producto_ID: int = Field(..., description="ID del café o producto")
-    Cantidad: int = Field(..., gt=0, description="La cantidad debe ser mayor a cero")
+    Producto_ID: int
+    Cantidad: int = Field(..., gt=0, le=50)
+    Notas: Optional[str] = Field(None, max_length=255)
+
 
 class PedidoCreate(BaseModel):
-    detalles: List[DetallePedidoCreate] = Field(..., min_length=1, description="El pedido debe tener al menos un producto")
+    detalles: List[DetallePedidoCreate] = Field(..., min_length=1, max_length=50)
+    Notas: Optional[str] = Field(None, max_length=500)
+
 
 class ActualizarEstadoSchema(BaseModel):
-    estado: str
+    estado: Literal["Pendiente", "Preparando", "Listo", "Entregado", "Cancelado"]
+
 
 class DetallePedidoResponse(BaseModel):
     id: int
     Producto_ID: int
     Producto_Nombre: Optional[str] = None
     Cantidad: int
-    PrecioUnitario: Decimal
-    Subtotal: Decimal
+    PrecioUnitario: float
+    Subtotal: float
+    Notas: Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        from_attributes = True
 
 class PedidoResponse(BaseModel):
     id: int
     NumPedido: str
     Cliente_ID: int
     Cliente_Nombre: Optional[str] = None
-    Subtotal: Decimal
-    Impuesto: Decimal
-    PrecioTotal: Decimal
+    Subtotal: float
+    Impuesto: float
+    PrecioTotal: float
     Estado: str
+    Notas: Optional[str] = None
     Fecha: datetime
-    detalles: List[DetallePedidoResponse] 
+    detalles: List[DetallePedidoResponse]
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-        from_attributes = True
+    @field_serializer("Fecha")
+    def _fecha_utc(self, v: datetime) -> str:
+        # La BD guarda UTC "naive"; se envía con zona para que el navegador la convierta bien.
+        return (v.replace(tzinfo=timezone.utc) if v.tzinfo is None else v).isoformat()

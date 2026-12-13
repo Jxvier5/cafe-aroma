@@ -71,13 +71,14 @@ export function useOrderTable(pedidos, onPedidoActualizado) {
 
   const handleActualizarEstado = async () => {
     if (!pedidoSeleccionado) return;
+    if (nuevoEstado === pedidoSeleccionado.Estado) { cerrarModal(); return; }
     setGuardandoEstado(true);
     try {
       await pedidosService.updateEstado(pedidoSeleccionado.id, nuevoEstado);
       if (onPedidoActualizado) onPedidoActualizado();
       cerrarModal();
     } catch (error) {
-      alert("No se pudo actualizar el estado en el servidor.");
+      alert(error.message || 'No se pudo actualizar el estado en el servidor.');
     } finally {
       setGuardandoEstado(false);
     }

@@ -1,41 +1,28 @@
-// src/views/ProductosView.jsx
-import React from 'react';
+// src/views/admin/ProductosView.jsx
+import { useState } from 'react';
 import ProductTable from '../../components/products/ProductTable';
-import ProductCreateModal from '../../components/products/ProductCreateModal';
-import ProductEditModal from '../../components/products/ProductEditModal';
-import { useProductModals } from '../../hooks/useProductModals';
+import ProductFormModal from '../../components/products/ProductFormModal';
 
 export default function ProductosView({ productos, categoriasDisponibles, onProductosActualizados }) {
-  const { modals, actions } = useProductModals();
+  const [modal, setModal] = useState(null);   // null | { producto: obj | null }
+  const [aviso, setAviso] = useState('');
+
+  const alGuardar = async (avisoImagen) => {
+    setModal(null);
+    setAviso(avisoImagen || '');
+    await onProductosActualizados();
+  };
 
   return (
-    <div className="space-y-4 animation-fade-in">
-      <ProductTable 
-        productos={productos} 
-        onNuevoProducto={actions.abrirCrear}
-        onEditar={actions.abrirEditar} 
-      />
-
-      <ProductCreateModal 
-        mostrar={modals.mostrarCrear} 
-        onClose={actions.cerrarCrear} 
-        categoriasDisponibles={categoriasDisponibles} 
-        onProductoCreado={() => { 
-          actions.cerrarCrear(); 
-          onProductosActualizados(); 
-        }} 
-      />
-
-      <ProductEditModal 
-        mostrar={modals.mostrarEditar} 
-        onClose={actions.cerrarEditar} 
-        producto={modals.productoAEditar}
-        categoriasDisponibles={categoriasDisponibles}
-        onProductoActualizado={() => { 
-          actions.cerrarEditar(); 
-          onProductosActualizados(); 
-        }} 
-      />
+    <div className="space-y-4 animate-fadeIn">
+      {aviso && <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-xl">⚠️ {aviso}</div>}
+      <ProductTable productos={productos} onNuevoProducto={() => setModal({ producto: null })} onEditar={(p) => setModal({ producto: p })} />
+      {modal && (
+        <ProductFormModal
+          key={modal.producto?.id ?? 'nuevo'} producto={modal.producto}
+          categoriasDisponibles={categoriasDisponibles} onClose={() => setModal(null)} onGuardado={alGuardar}
+        />
+      )}
     </div>
   );
 }

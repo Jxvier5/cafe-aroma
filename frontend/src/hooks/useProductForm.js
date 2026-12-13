@@ -1,117 +1,72 @@
 // src/hooks/useProductForm.js
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { productosService } from '../services/productos';
 
-export function useCreateProduct(onProductoCreado) {
-  const [crearNuevaCat, setCrearNuevaCat] = useState(false);
-  const [nuevaCatTexto, setNuevaCatTexto] = useState('');
-  const [fotoArchivoNuevo, setFotoArchivoNuevo] = useState(null);
-  const [nuevoProducto, setNuevoProducto] = useState({
-    Nombre: '', Precio: '', Categoria: 'Bebidas Calientes', Disponible: true, Cantidad: ''
-  });
+const inicial = (producto, categorias) => ({
+  Nombre: producto?.Nombre || '',
+  Descripcion: producto?.Descripcion || '',
+  Precio: producto?.Precio ?? '',
+  Cantidad: producto?.Cantidad ?? '',
+  Categoria: producto?.Categoria || categorias[0] || '',
+  Disponible: producto ? !!producto.Disponible : true,
+});
 
-  const handleCreateSubmit = async (e) => {
+export function useProductForm({ producto, categorias, onGuardado }) {
+  const editando = !!producto;
+  const [form, setForm] = useState(() => inicial(producto, categorias));
+  const [archivo, setArchivo] = useState(null);
+  const [crearCat, setCrearCat] = useState(false);
+  const [nuevaCat, setNuevaCat] = useState('');
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState('');
+
+  const cambiar = (campo, valor) => setForm((f) => ({ ...f, [campo]: valor }));
+
+  const guardar = async (e) => {
     e.preventDefault();
+    setError('');
+    const precio = parseFloat(form.Precio);
+    const cantidad = parseInt(form.Cantidad, 10);
+    const categoria = (crearCat ? nuevaCat : form.Categoria).trim();
+
+    if (!form.Nombre.trim()) return setError('El nombre es obligatorio.');
+    if (!(precio > 0)) return setError('El precio debe ser mayor a 0.');
+    if (!Number.isInteger(cantidad) || cantidad < 0) return setError('El stock debe ser un número entero (0 o más).');
+    if (!categoria) return setError('Indica una categoría.');
+
+    const payload = {
+      Nombre: form.Nombre.trim(), Descripcion: form.Descripcion.trim() || null,
+      Precio: precio, Cantidad: cantidad, Categoria: categoria, Disponible: form.Disponible,
+    };
+
+    setCargando(true);
     try {
-      const categoriaFinal = crearNuevaCat ? nuevaCatTexto : nuevoProducto.Categoria;
-      const payload = {
-        Nombre: nuevoProducto.Nombre,
-        Precio: parseFloat(nuevoProducto.Precio),
-        Categoria: categoriaFinal,
-        Disponible: nuevoProducto.Disponible,
-        Cantidad: parseInt(nuevoProducto.Cantidad),
-        Foto: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=200"
-      };
-
-      const productoCreado = await productosService.create(payload);
-
-      if (fotoArchivoNuevo && productoCreado.id) {
-        await productosService.uploadImage(productoCreado.id, fotoArchivoNuevo);
+      const guardado = editando
+        ? await productosService.update(producto.id, payload)
+        : await productosService.create(payload);
+      let aviso = null;
+      if (archivo) {
+        try { await productosService.uploadImage(guardado.id, archivo); }
+        catch (err) { aviso = `El producto se guardó, pero la imagen falló: ${err.message}`; }
       }
-
-      setCrearNuevaCat(false);
-      setNuevaCatTexto('');
-      setFotoArchivoNuevo(null);
-      setNuevoProducto({ Nombre: '', Precio: '', Categoria: 'Bebidas Calientes', Disponible: true, Cantidad: '' });
-
-      onProductoCreado();
-      alert("¡Producto e imagen registrados con éxito!");
-    } catch (error) {
-      alert("Error al guardar producto o procesar la imagen.");
+      onGuardado(aviso);
+    } catch (err) {
+      setError(err.message);
+      setCargando(false);
     }
   };
 
-  return {
-    nuevoProducto,
-    setNuevoProducto,
-    crearNuevaCat,
-    setCrearNuevaCat,
-    nuevaCatTexto,
-    setNuevaCatTexto,
-    fotoArchivoNuevo,
-    setFotoArchivoNuevo,
-    handleCreateSubmit
-  };
-}
-
-export function useEditProduct(producto, onProductoActualizado) {
-  const [productoAEditar, setProductoAEditar] = useState(null);
-  const [fotoArchivoEditar, setFotoArchivoEditar] = useState(null);
-
-  useEffect(() => {
-    if (producto) {
-      setProductoAEditar({ ...producto });
-      setFotoArchivoEditar(null);
-    }
-  }, [producto]);
-
-  const handleUpdateSubmit = async (e) => {
-    e.preventDefault();
+  const eliminar = async () => {
+    if (!window.confirm('⚠️ ¿Eliminar este producto del menú? Esta acción no se puede deshacer.')) return;
+    setCargando(true);
     try {
-      const payload = {
-        Nombre: productoAEditar.Nombre,
-        Precio: parseFloat(productoAEditar.Precio),
-        Categoria: productoAEditar.Categoria,
-        Disponible: productoAEditar.Disponible,
-        Cantidad: parseInt(productoAEditar.Cantidad),
-        Foto: productoAEditar.Foto
-      };
-
-      await productosService.update(productoAEditar.id, payload);
-
-      if (fotoArchivoEditar && productoAEditar.id) {
-        await productosService.uploadImage(productoAEditar.id, fotoArchivoEditar);
-      }
-
-      if (onProductoActualizado) {
-        await onProductoActualizado();
-      }
-
-      alert("¡Producto modificado correctamente!");
-    } catch (error) {
-      alert("Hubo un problema al actualizar el producto.");
+      await productosService.delete(producto.id);
+      onGuardado(null);
+    } catch (err) {
+      setError(err.message);   // p. ej. 409: tiene pedidos asociados
+      setCargando(false);
     }
   };
 
-  const handleDelete = async () => {
-    const seguro = window.confirm("⚠️ ¿Estás completamente seguro de eliminar este producto?");
-    if (!seguro) return;
-
-    try {
-      await productosService.delete(productoAEditar.id);
-      onProductoActualizado();
-      alert("Producto removido con éxito.");
-    } catch (error) {
-      alert("Error al eliminar el producto.");
-    }
-  };
-
-  return {
-    productoAEditar,
-    setProductoAEditar,
-    fotoArchivoEditar,
-    setFotoArchivoEditar,
-    handleUpdateSubmit,
-    handleDelete
-  };
+  return { editando, form, cambiar, archivo, setArchivo, crearCat, setCrearCat, nuevaCat, setNuevaCat, cargando, error, guardar, eliminar };
 }

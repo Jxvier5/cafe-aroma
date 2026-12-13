@@ -3,9 +3,6 @@ import React, { useEffect } from 'react';
 import Button from '../ui/Button';
 
 export default function OrderDetailsModal({ pedido, onClose }) {
-  if (!pedido) return null;
-
-  // Cierre con la tecla ESC
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -13,6 +10,8 @@ export default function OrderDetailsModal({ pedido, onClose }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
+
+  if (!pedido) return null;
 
   const formatearDinero = (val) => `$${(parseFloat(val) || 0).toFixed(2)}`;
 
@@ -48,6 +47,12 @@ export default function OrderDetailsModal({ pedido, onClose }) {
             </p>
           </div>
 
+          {pedido.Notas && (
+            <p className="mb-4 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-lg p-2.5">
+              📝 {pedido.Notas}
+            </p>
+          )}
+
           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Productos en la orden</span>
           
           <div className="space-y-2.5 divide-y divide-gray-100">
@@ -62,6 +67,9 @@ export default function OrderDetailsModal({ pedido, onClose }) {
                     </p>
                     <p className="text-gray-400 text-xs mt-0.5">
                       {item.Cantidad} unidad{item.Cantidad > 1 ? 'es' : ''} x {formatearDinero(item.PrecioUnitario)}
+                      {item.Notas && (
+                        <span className="block text-amber-700">📝 {item.Notas}</span>
+                      )}
                     </p>
                   </div>
                   <p className="text-gray-700 font-semibold text-sm">{formatearDinero(item.Subtotal)}</p>

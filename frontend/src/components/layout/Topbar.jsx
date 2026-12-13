@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { playNotificationSound } from '../../utils/sound';
 
-export default function Topbar({ vistaActual, pedidos = [] }) {
+export default function Topbar({ titulo = 'Panel de Control', pedidos = [] }) {  
   const [nombreUsuario, setNombreUsuario] = useState(() => 
     localStorage.getItem("user_name") || ""
   );
@@ -75,9 +75,8 @@ export default function Topbar({ vistaActual, pedidos = [] }) {
   });
 
   return (
-    <header className="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-20 relative">
-      <div>
-        <h2 className="text-xl font-bold tracking-tight text-gray-800">Panel de Control</h2>
+    <header className="h-16 md:h-20 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 z-20 relative shrink-0">      <div>
+        <h2 className="text-lg md:text-xl font-bold tracking-tight text-gray-800">{titulo}</h2>
         <p className="text-xs text-gray-400 font-medium capitalize mt-0.5">{fechaActual}</p>
       </div>
       
@@ -106,7 +105,7 @@ export default function Topbar({ vistaActual, pedidos = [] }) {
           {popoverAbierto && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setPopoverAbierto(false)} />
-              <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 py-3 z-20 text-left">
+              <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-gray-100 py-3 z-20 text-left">
                 <div className="px-4 pb-2 border-b border-gray-100 flex justify-between items-center">
                   <span className="font-bold text-xs text-gray-700 uppercase tracking-wider">Nuevos Pedidos</span>
                   {notificaciones.length > 0 && (

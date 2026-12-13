@@ -2,15 +2,25 @@
 
 @theme {
   --color-cafe-brand: #6F4E37;
+  --color-cafe-dark: #4a3728;
   --color-cafe-crema: #F8F5F2;
   --color-cafe-oscuro: #2B2B2B;
+  --color-cafe-accent: #D97706;
+
+  --animate-fadeIn: fadeIn 0.25s ease-out;
+  --animate-sheetUp: sheetUp 0.25s ease-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .5; }
-}
-
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--color-cafe-crema); color: var(--color-cafe-oscuro); overscroll-behavior-y: none; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

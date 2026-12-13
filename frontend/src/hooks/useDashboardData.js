@@ -1,99 +1,58 @@
-// src/hooks/useDashboardData.js
-import { useState, useEffect, useCallback } from 'react';
+// src/hooks/useDashboardData.js — datos del panel ADMIN 
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { pedidosService } from '../services/pedidos';
 import { productosService } from '../services/productos';
+import { BRAND } from '../config/brandConfig';
+import { esActivo } from '../utils/estados';
 
-const CATEGORIAS_BASE = ['Bebidas Calientes', 'Bebidas Frías', 'Postres', 'Panadería'];
+const aLista = (d) => (Array.isArray(d) ? d : d?.data || []);
 
 export function useDashboardData(token) {
-  const [vistaActual, setVistaActual] = useState('pedidos'); 
   const [pedidos, setPedidos] = useState([]);
   const [productos, setProductos] = useState([]);
-  const [ventasHoy, setVentasHoy] = useState(0); 
-  const [bajoStock, setBajoStock] = useState(0); 
-  const [categoriasDisponibles, setCategoriasDisponibles] = useState(CATEGORIAS_BASE);
+  const [ventasHoy, setVentasHoy] = useState(0);
   const [cargando, setCargando] = useState(true);
-
-  const cargarVentasHoy = async () => {
-    try {
-      const datos = await pedidosService.getVentasHoy();
-      setVentasHoy(datos?.ventas_hoy || 0);
-    } catch (error) {
-      console.error("Error al cargar ventas de hoy:", error);
-    }
-  };
 
   const cargarPedidos = useCallback(async () => {
     try {
-      const datos = await pedidosService.getAll();
-      const lista = Array.isArray(datos) ? datos : (datos?.data || []);
-      const ordenados = [...lista].sort((a, b) => new Date(b.Fecha || b.fecha_hora || 0) - new Date(a.Fecha || a.fecha_hora || 0));
-      setPedidos(ordenados);
-      await cargarVentasHoy();
-    } catch (error) {
-      console.error("Error al cargar pedidos:", error);
+      const [lista, ventas] = await Promise.all([pedidosService.getAll(), pedidosService.getVentasHoy()]);
+      setPedidos(aLista(lista));
+      setVentasHoy(Number(ventas?.ventas_hoy) || 0);
+    } catch (e) {
+      console.error('Error al cargar pedidos:', e.message);
     }
   }, []);
 
-  const cargarProductosYStock = useCallback(async () => {
+  const cargarProductos = useCallback(async () => {
     try {
-      const datosProductos = await productosService.getAll({});
-      const lista = Array.isArray(datosProductos) ? datosProductos : (datosProductos?.data || []);
-      setProductos(lista);
-      
-      const deBD = lista.map(p => p.Categoria).filter(Boolean);
-      setCategoriasDisponibles([...new Set([...CATEGORIAS_BASE, ...deBD])]);
-
-      const criticos = lista.filter(p => (p.Cantidad ?? p.cantidad ?? 0) <= 5);
-      setBajoStock(criticos.length);
-    } catch (error) {
-      console.error("Error al cargar productos:", error);
+      setProductos(aLista(await productosService.getAll({})));
+    } catch (e) {
+      console.error('Error al cargar productos:', e.message);
     }
   }, []);
 
   useEffect(() => {
-    if (!token) {
-      setCargando(false);
-      return;
-    }
+    if (!token) { setCargando(false); return; }
+    Promise.all([cargarPedidos(), cargarProductos()]).finally(() => setCargando(false));
+  }, [token, cargarPedidos, cargarProductos]);
 
-    async function inicializarDashboard() {
-      try {
-        setCargando(true);
-        await Promise.all([cargarPedidos(), cargarProductosYStock()]);
-      } catch (error) {
-        console.error("Error al cargar el dashboard:", error);
-      } finally {
-        setCargando(false);
-      }
-    }
-
-    inicializarDashboard();
-  }, [token, cargarPedidos, cargarProductosYStock]);
-
+  // Refresco periódico (se pausa con la pestaña oculta)
   useEffect(() => {
     if (!token) return;
-
-    const interval = setInterval(() => {
-      cargarPedidos();
-    }, 6000);
-
-    return () => clearInterval(interval);
+    const id = setInterval(() => { if (!document.hidden) cargarPedidos(); }, BRAND.pollIntervalMs);
+    return () => clearInterval(id);
   }, [token, cargarPedidos]);
 
-  const ordenesActivas = pedidos.filter(p => !['entregado', 'cancelado'].includes(p.Estado?.toLowerCase())).length;
+  const categoriasDisponibles = useMemo(
+    () => [...new Set([...BRAND.defaultCategories, ...productos.map((p) => p.Categoria).filter(Boolean)])],
+    [productos],
+  );
+  const bajoStock = useMemo(
+    () => productos.filter((p) => (p.Cantidad ?? 0) <= BRAND.lowStockThreshold).length, [productos]);
+  const ordenesActivas = useMemo(() => pedidos.filter((p) => esActivo(p.Estado)).length, [pedidos]);
 
   return {
-    vistaActual,
-    setVistaActual,
-    pedidos,
-    productos,
-    ventasHoy,
-    bajoStock,
-    categoriasDisponibles,
-    ordenesActivas,
-    cargando,
-    recargarPedidos: cargarPedidos,
-    recargarProductos: cargarProductosYStock
+    pedidos, productos, ventasHoy, bajoStock, ordenesActivas, categoriasDisponibles, cargando,
+    recargarPedidos: cargarPedidos, recargarProductos: cargarProductos,
   };
 }

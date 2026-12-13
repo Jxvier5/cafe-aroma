@@ -1,15 +1,7 @@
 // src/services/perfil.js
 import { apiClient } from './apiClient';
-import { API_BASE_URL } from '../config/appConfig';
 
-export const formatearUrlImagen = (url) => {
-  if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url;
-  }
-  const baseUrlClean = API_BASE_URL.replace(/\/api\/?$/, '');
-  return `${baseUrlClean}${url.startsWith('/') ? '' : '/'}${url}`;
-};
+export { formatearUrlImagen } from '../utils/imagenes';
 
 export const obtenerPerfil = async () => {
   return await apiClient('/usuarios/perfil');

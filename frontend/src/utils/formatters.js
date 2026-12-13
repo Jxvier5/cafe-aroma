@@ -1,14 +1,15 @@
 // src/utils/formatters.js
-export const formatearDinero = (val) => 
-  (!val || isNaN(val) ? '$0.00' : `$${parseFloat(val).toFixed(2)}`);
+import { BRAND } from '../config/brandConfig';
+
+export const formatearDinero = (val) => {
+  const n = parseFloat(val);
+  return `${BRAND.currency.symbol}${(Number.isFinite(n) ? n : 0).toFixed(2)}`;
+};
 
 export const formatearFecha = (fechaISO) => {
   if (!fechaISO) return 'Sin fecha';
-  return new Date(fechaISO).toLocaleDateString('es-ES', {
-    day: '2-digit', 
-    month: 'short', 
-    hour: '2-digit', 
-    minute: '2-digit',
+  return new Date(fechaISO).toLocaleDateString(BRAND.locale, {
+    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
   });
 };
 
@@ -21,5 +22,6 @@ export const parsePedido = (p) => ({
   subtotal: parseFloat(p.Subtotal) || 0,
   impuesto: parseFloat(p.Impuesto) || 0,
   estado: p.Estado || 'Pendiente',
-  detalles: p.detalles || []
+  notas: p.Notas || '',
+  detalles: p.detalles || [],
 });

@@ -2,18 +2,9 @@
 import { apiClient } from './apiClient';
 
 export const pedidosService = {
-  getAll: async () => {
-    return await apiClient('/pedidos/');
-  },
-
-  updateEstado: async (pedidoId, nuevoEstado) => {
-    return await apiClient(`/pedidos/${pedidoId}/estado`, {
-      method: 'PATCH',
-      body: { estado: nuevoEstado },
-    });
-  },
-
-  getVentasHoy: async () => {
-    return await apiClient('/pedidos/ventas-hoy');
-  },
+  getAll: ({ activos = false } = {}) => apiClient(`/pedidos/${activos ? '?activos=true' : ''}`),
+  getMisPedidos: () => apiClient('/pedidos/mis-pedidos'),
+  getVentasHoy: () => apiClient('/pedidos/ventas-hoy'),
+  crear: ({ detalles, Notas }) => apiClient('/pedidos/', { body: { detalles, Notas } }),
+  updateEstado: (id, estado) => apiClient(`/pedidos/${id}/estado`, { method: 'PATCH', body: { estado } }),
 };
