@@ -37,21 +37,21 @@ export default function RegisterView() {
 
   return (
     <div className="min-h-dvh flex items-center justify-center bg-cafe-crema p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8">
-        <div className="text-center mb-6">
-          <img src={BRAND.logo} alt="" className="w-14 h-14 rounded-2xl mx-auto" />
-          <h1 className="text-xl font-bold text-gray-800 mt-3">Crea tu cuenta</h1>
-          <p className="text-sm text-gray-400 mt-1">Guarda tu historial y pide más rápido</p>
+      <div className="w-full max-w-md bg-cafe-foam rounded-[1.75rem] shadow-float p-6 sm:p-8">
+        <div className="mb-6">
+          <img src={BRAND.logo} alt="" className="w-12 h-12 rounded-2xl" />
+          <h1 className="font-display text-3xl text-cafe-ink mt-4">Crea tu cuenta</h1>
+          <p className="text-sm text-stone-500 mt-1">Guarda tu historial y pide más rápido</p>
         </div>
-        {error && <div className="mb-4 bg-red-50 text-red-600 text-xs font-semibold p-3 rounded-lg border border-red-100">⚠️ {error}</div>}
+        {error && <div className="mb-4 bg-red-50 text-red-600 text-xs font-semibold p-3 rounded-2xl border border-red-100">⚠️ {error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input label="Nombre completo" autoComplete="name" value={f.Nombre} onChange={set('Nombre')} disabled={cargando} required />
           <Input label="Correo" type="email" autoComplete="email" value={f.Correo} onChange={set('Correo')} disabled={cargando} required />
           <Input label={`Contraseña (mín. ${BRAND.passwordMinLength}, letras y números)`} type="password" autoComplete="new-password" value={f.Contrasena} onChange={set('Contrasena')} disabled={cargando} required />
           <Input label="Confirmar contraseña" type="password" autoComplete="new-password" value={f.Confirmar} onChange={set('Confirmar')} disabled={cargando} required />
-          <Button type="submit" disabled={cargando} className="w-full h-11">{cargando ? 'Creando cuenta...' : 'Registrarme'}</Button>
+          <Button type="submit" disabled={cargando} className="w-full h-12 rounded-full">{cargando ? 'Creando cuenta...' : 'Registrarme'}</Button>
         </form>
-        <p className="text-center text-xs text-gray-500 mt-6">
+        <p className="text-center text-xs text-stone-500 mt-6">
           ¿Ya tienes cuenta? <Link to="/login" state={state} className="font-bold text-cafe-brand hover:underline">Inicia sesión</Link>
         </p>
       </div>

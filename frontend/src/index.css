@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cafe-brand: #6F4E37;
-  --color-cafe-dark: #4a3728;
-  --color-cafe-crema: #F8F5F2;
-  --color-cafe-oscuro: #2B2B2B;
-  --color-cafe-accent: #D97706;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Paleta de cafetería: crema de horno, espresso y caramelo */
+  --color-cafe-brand: #c4622d;
+  --color-cafe-dark: #3b2416;
+  --color-cafe-crema: #fff4e8;
+  --color-cafe-oscuro: #2a1810;
+  --color-cafe-accent: #f0a04b;
+  --color-cafe-foam: #fffcf8;
+  --color-cafe-sand: #f0ddc8;
+  --color-cafe-honey: #e8892f;
+  --color-cafe-sage: #2f7d57;
+  --color-cafe-ink: #1a100c;
+
+  --shadow-card: 0 12px 28px -16px rgb(62 32 12 / 0.45);
+  --shadow-float: 0 18px 40px -16px rgb(26 16 12 / 0.45);
 
   --animate-fadeIn: fadeIn 0.25s ease-out;
-  --animate-sheetUp: sheetUp 0.25s ease-out;
+  --animate-sheetUp: sheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes sheetUp {
-    from { transform: translateY(100%); }
-    to { transform: none; }
+    from { opacity: 0.6; transform: translateY(100%); }
+    to { opacity: 1; transform: none; }
   }
 }
 
 html { -webkit-tap-highlight-color: transparent; }
-body { background: var(--color-cafe-crema); color: var(--color-cafe-oscuro); overscroll-behavior-y: none; }
+body {
+  background: var(--color-cafe-crema);
+  color: var(--color-cafe-oscuro);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

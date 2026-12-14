@@ -41,7 +41,7 @@ export default function ProfileBanner({
 
       {/* PORTADA */}
       <div
-        className="h-48 md:h-56 w-full bg-[#705238] rounded-2xl relative overflow-hidden shadow-inner bg-cover bg-center"
+        className="h-48 md:h-56 w-full bg-gradient-to-br from-cafe-dark via-cafe-brand to-cafe-accent rounded-[1.35rem] relative overflow-hidden shadow-inner bg-cover bg-center"
         style={{ backgroundImage: portadaUrl ? `url(${portadaUrl})` : 'none' }}
       >
         {subiendoPortada && (
@@ -54,7 +54,7 @@ export default function ProfileBanner({
           type="button"
           onClick={() => fileInputPortadaRef.current?.click()}
           disabled={subiendoPortada}
-          className="absolute bottom-4 right-4 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-medium px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 select-none"
+          className="absolute bottom-4 right-4 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 select-none"
         >
           ✏️ {subiendoPortada ? "Cargando..." : "Editar Portada"}
         </button>
@@ -63,7 +63,7 @@ export default function ProfileBanner({
       {/* AVATAR DE PERFIL */}
       <div className="flex items-end gap-4 -mt-16 ml-4 md:ml-8 relative z-10 pointer-events-none">
         <div className="relative group pointer-events-auto">
-          <div className="w-28 h-28 md:w-32 md:h-32 rounded-3xl bg-[#5c4028] text-white border-4 border-white flex items-center justify-center font-bold text-3xl md:text-4xl shadow-md select-none overflow-hidden relative">
+          <div className="w-28 h-28 md:w-32 md:h-32 rounded-[1.6rem] bg-cafe-dark text-cafe-accent border-4 border-cafe-foam flex items-center justify-center font-display text-3xl md:text-4xl shadow-card select-none overflow-hidden relative">
             {fotoUrl ? (
               <img
                 src={fotoUrl}
@@ -85,7 +85,7 @@ export default function ProfileBanner({
             type="button"
             onClick={() => fileInputFotoRef.current?.click()}
             disabled={subiendoFoto}
-            className="absolute bottom-1 right-1 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center text-xs text-gray-600 hover:bg-gray-50 border border-gray-100 cursor-pointer disabled:opacity-50"
+            className="absolute bottom-1 right-1 w-8 h-8 bg-white rounded-full shadow-card flex items-center justify-center text-xs text-cafe-dark hover:bg-cafe-crema border border-cafe-sand cursor-pointer disabled:opacity-50"
             title="Cambiar foto de perfil"
           >
             📷
@@ -93,7 +93,7 @@ export default function ProfileBanner({
         </div>
 
         <div className="mb-2 pointer-events-auto">
-          <h1 className="text-2xl font-bold text-gray-800">{nombre || "Usuario"}</h1>
+          <h1 className="font-display text-2xl text-cafe-ink">{nombre || "Usuario"}</h1>
         </div>
       </div>
     </div>

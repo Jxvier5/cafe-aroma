@@ -9,14 +9,14 @@ export default function PerfilView({ onProfileUpdated }) {
 
   if (state.cargando) {
     return (
-      <div className="max-w-4xl mx-auto p-10 text-center text-gray-500 font-medium">
+      <div className="max-w-4xl mx-auto p-10 text-center text-stone-500 font-medium">
         Cargando información del perfil...
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100/80 space-y-6 pb-10">
+    <div className="max-w-4xl mx-auto bg-cafe-foam rounded-[1.75rem] p-5 md:p-8 shadow-card border border-white space-y-6 pb-10">
       {/* BANNER Y AVATAR */}
       <ProfileBanner
         nombre={state.profile.nombre}
@@ -32,49 +32,49 @@ export default function PerfilView({ onProfileUpdated }) {
 
       {/* FORMULARIO */}
       <div className="pt-2 space-y-6">
-        <h2 className="text-lg font-bold text-[#705238]">Información de la Cuenta</h2>
+        <h2 className="font-display text-2xl text-cafe-ink">Información de la Cuenta</h2>
 
         <form onSubmit={actions.handleGuardar} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-gray-500">Nombre Completo</label>
+              <label className="block text-xs font-semibold text-cafe-dark/70">Nombre Completo</label>
               <input
                 type="text"
                 value={state.profile.nombre}
                 onChange={(e) => actions.handleFieldChange('nombre', e.target.value)}
-                className="w-full bg-[#fbf9f5] border border-gray-100 rounded-2xl px-4 py-3 text-sm text-gray-700 font-medium focus:bg-white focus:ring-2 focus:ring-[#705238] outline-none transition"
+                className="w-full bg-cafe-crema border border-cafe-sand rounded-2xl px-4 py-3 text-sm text-cafe-ink font-medium focus:bg-white focus:ring-2 focus:ring-cafe-brand/30 outline-none transition"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-gray-500">Correo Electrónico</label>
+              <label className="block text-xs font-semibold text-cafe-dark/70">Correo Electrónico</label>
               <input
                 type="email"
                 value={state.profile.email}
                 onChange={(e) => actions.handleFieldChange('email', e.target.value)}
-                className="w-full bg-[#fbf9f5] border border-gray-100 rounded-2xl px-4 py-3 text-sm text-gray-700 font-medium focus:bg-white focus:ring-2 focus:ring-[#705238] outline-none transition"
+                className="w-full bg-cafe-crema border border-cafe-sand rounded-2xl px-4 py-3 text-sm text-cafe-ink font-medium focus:bg-white focus:ring-2 focus:ring-cafe-brand/30 outline-none transition"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-gray-500">Contraseña</label>
+              <label className="block text-xs font-semibold text-cafe-dark/70">Contraseña</label>
               <input
                 type="password"
                 value="********"
                 disabled
-                className="w-full bg-[#fbf9f5] border border-gray-100 rounded-2xl px-4 py-3 text-sm text-gray-400 font-medium cursor-not-allowed select-none"
+                className="w-full bg-cafe-crema border border-cafe-sand rounded-2xl px-4 py-3 text-sm text-stone-400 font-medium cursor-not-allowed select-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-gray-500">Número</label>
+              <label className="block text-xs font-semibold text-cafe-dark/70">Número</label>
               <input
                 type="text"
                 value={state.profile.telefono}
                 onChange={(e) => actions.handleFieldChange('telefono', e.target.value)}
-                className="w-full bg-[#fbf9f5] border border-gray-100 rounded-2xl px-4 py-3 text-sm text-gray-700 font-medium focus:bg-white focus:ring-2 focus:ring-[#705238] outline-none transition"
+                className="w-full bg-cafe-crema border border-cafe-sand rounded-2xl px-4 py-3 text-sm text-cafe-ink font-medium focus:bg-white focus:ring-2 focus:ring-cafe-brand/30 outline-none transition"
               />
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function PerfilView({ onProfileUpdated }) {
             <button
               type="submit"
               disabled={state.guardando}
-              className="bg-[#5c4028] hover:bg-[#47301d] text-white font-medium text-xs px-5 py-3 rounded-2xl shadow-sm transition cursor-pointer disabled:opacity-50"
+              className="bg-cafe-brand hover:bg-cafe-dark text-white font-semibold text-xs px-5 py-3 rounded-full shadow-card transition cursor-pointer disabled:opacity-50"
             >
               💾 {state.guardando ? "Guardando..." : "Guardar Cambios"}
             </button>
@@ -91,7 +91,7 @@ export default function PerfilView({ onProfileUpdated }) {
             <button
               type="button"
               onClick={() => actions.setIsModalOpen(true)}
-              className="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-medium text-xs px-5 py-3 rounded-2xl transition cursor-pointer"
+              className="bg-white hover:bg-cafe-crema text-cafe-dark border border-cafe-sand font-semibold text-xs px-5 py-3 rounded-full transition cursor-pointer"
             >
               🔑 Cambiar contraseña
             </button>

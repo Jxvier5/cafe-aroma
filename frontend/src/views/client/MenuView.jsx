@@ -40,56 +40,69 @@ export default function MenuView() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:gap-10 py-2">
-      <aside className="lg:w-72 shrink-0 lg:bg-stone-50/80 lg:p-6 lg:rounded-3xl lg:border lg:border-stone-200/80 lg:h-fit lg:sticky lg:top-24 space-y-3 lg:space-y-5">
+    <div className="flex flex-col lg:flex-row gap-4 lg:gap-8 py-1">
+      <aside className="lg:w-60 shrink-0 lg:sticky lg:top-20 lg:self-start space-y-3">
         <div className="relative">
           <input
             type="search" placeholder="Buscar tu café o postre..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 rounded-full border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-800 bg-white"
+            className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-white text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-cafe-brand/30 bg-cafe-foam"
           />
-          <span className="absolute left-4 top-3 text-stone-400 text-sm">🔍</span>
+          <svg viewBox="0 0 24 24" className="absolute left-4 top-3.5 w-5 h-5 text-stone-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" /><path d="M16 16.5 20 20.5" strokeLinecap="round" />
+          </svg>
         </div>
-        <h2 className="hidden lg:block text-xs font-black uppercase tracking-widest text-stone-400 px-2">Categorías</h2>
-        <nav className="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0">
+        <h2 className="hidden lg:block text-[11px] font-bold uppercase tracking-widest text-stone-400 px-1">Categorías</h2>
+        <nav className="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
           {categorias.map((c) => (
             <button
               key={c} onClick={() => setCategoria(c)}
-              className={`shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 lg:py-3 rounded-full lg:rounded-2xl text-xs font-bold transition cursor-pointer ${categoria === c ? 'bg-amber-950 text-white shadow-lg' : 'bg-stone-100 lg:bg-transparent text-stone-700 hover:bg-stone-200/60'}`}
+              className={`shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer ${categoria === c ? 'bg-cafe-dark text-white shadow-card' : 'bg-cafe-foam text-cafe-oscuro shadow-card lg:shadow-none hover:bg-cafe-sand/70'}`}
             >
-              <span>{c === 'Todos' ? '✨ Todos' : c}</span>
-              <span>{c === 'Todos' ? '' : BRAND.categoryIcons[c] || BRAND.defaultCategoryIcon}</span>
+              <span>{c === 'Todos' ? 'Todos' : c}</span>
+              <span>{c === 'Todos' ? '✨' : BRAND.categoryIcons[c] || BRAND.defaultCategoryIcon}</span>
             </button>
           ))}
         </nav>
       </aside>
 
       <section className="flex-1 min-w-0">
-        <div className="flex items-end justify-between border-b border-stone-200 pb-3 mb-5">
+        <div className="flex items-end justify-between mb-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-black text-stone-900 tracking-tight">Nuestro Menú</h1>
+            <h1 className="font-display text-3xl md:text-4xl text-cafe-ink">Nuestro Menú</h1>
             <p className="text-xs text-stone-500 mt-1">Explora nuestras especialidades artesanales.</p>
           </div>
-          <span className="text-xs font-extrabold text-amber-900 bg-amber-100 px-3 py-1 rounded-full">{filtrados.length}</span>
+          <span className="text-xs font-extrabold text-cafe-dark bg-cafe-sand px-3 py-1 rounded-full">{filtrados.length}</span>
         </div>
 
         {cargando ? (
-          <div className="text-center py-20 text-stone-500 font-bold animate-pulse"><div className="text-4xl">☕</div><p className="text-xs mt-2">Preparando el menú…</p></div>
+          <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="rounded-[1.35rem] overflow-hidden bg-cafe-foam shadow-card animate-pulse">
+                <div className="aspect-[5/4] bg-cafe-sand" />
+                <div className="p-3.5 space-y-2">
+                  <div className="h-2 w-16 rounded-full bg-cafe-sand" />
+                  <div className="h-3 w-3/4 rounded-full bg-cafe-sand" />
+                  <div className="h-3 w-1/3 rounded-full bg-cafe-sand" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : error ? (
           <div className="p-8 text-center bg-red-50 rounded-3xl border border-red-100 text-red-700 text-sm">⚠️ {error}</div>
         ) : filtrados.length === 0 ? (
-          <div className="p-10 text-center bg-stone-50 rounded-3xl border border-stone-200">
-            <p className="font-bold text-stone-800">No encontramos coincidencias.</p>
+          <div className="p-10 text-center bg-cafe-foam rounded-3xl shadow-card">
+            <p className="font-bold text-cafe-ink">No encontramos coincidencias.</p>
             <p className="text-xs text-stone-400 mt-1">Prueba otra categoría o término de búsqueda.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
             {filtrados.map((p) => <ProductCard key={p.id} producto={p} onSelect={setSeleccionado} />)}
           </div>
         )}
       </section>
 
       {seleccionado && <ProductSheet key={seleccionado.id} producto={seleccionado} onClose={() => setSeleccionado(null)} onAgregar={handleAgregar} />}
-      {aviso && <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-stone-900 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-xl animate-fadeIn">{aviso}</div>}
+      {aviso && <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-cafe-ink text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-float animate-fadeIn">{aviso}</div>}
     </div>
   );
 }
