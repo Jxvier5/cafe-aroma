@@ -2,32 +2,34 @@
 
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
 
-  /* Paleta de cafetería: crema de horno, espresso y caramelo */
-  --color-cafe-brand: #c4622d;
-  --color-cafe-dark: #3b2416;
-  --color-cafe-crema: #fff4e8;
-  --color-cafe-oscuro: #2a1810;
-  --color-cafe-accent: #f0a04b;
-  --color-cafe-foam: #fffcf8;
-  --color-cafe-sand: #f0ddc8;
-  --color-cafe-honey: #e8892f;
-  --color-cafe-sage: #2f7d57;
-  --color-cafe-ink: #1a100c;
+  /* Espresso oscuro, blanco cálido y un solo acento naranja */
+  --color-cafe-brand: #e5640f;
+  --color-cafe-deep: #c4530a;
+  --color-cafe-dark: #2a1d16;
+  --color-cafe-crema: #faf9f7;
+  --color-cafe-oscuro: #3a2d26;
+  --color-cafe-accent: #ff9a4d;
+  --color-cafe-foam: #ffffff;
+  --color-cafe-sand: #e8e2db;
+  --color-cafe-mist: #f4f1ed;
+  --color-cafe-honey: #f08a24;
+  --color-cafe-sage: #1f7a4d;
+  --color-cafe-ink: #17110d;
 
-  --shadow-card: 0 12px 28px -16px rgb(62 32 12 / 0.45);
-  --shadow-float: 0 18px 40px -16px rgb(26 16 12 / 0.45);
+  --shadow-card: 0 1px 2px rgb(23 17 13 / 0.05), 0 8px 20px -12px rgb(23 17 13 / 0.14);
+  --shadow-float: 0 20px 44px -20px rgb(23 17 13 / 0.45);
 
-  --animate-fadeIn: fadeIn 0.25s ease-out;
-  --animate-sheetUp: sheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fadeIn: fadeIn 0.2s ease-out;
+  --animate-sheetUp: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes sheetUp {
-    from { opacity: 0.6; transform: translateY(100%); }
+    from { opacity: 0.6; transform: translateY(40px); }
     to { opacity: 1; transform: none; }
   }
 }
@@ -38,6 +40,15 @@ body {
   color: var(--color-cafe-oscuro);
   font-family: var(--font-sans);
   overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
 }
+button:not(:disabled), [role="button"], select, summary { cursor: pointer; }
+input, select, textarea, button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--color-cafe-brand); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

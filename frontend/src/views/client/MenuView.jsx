@@ -2,10 +2,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { productosService } from '../../services/productos';
 import { useCart } from '../../context/CartContext';
-import { BRAND } from '../../config/brandConfig';
 import { normalizarProducto } from '../../utils/productos';
 import ProductCard from '../../components/client/ProductCard';
 import ProductSheet from '../../components/client/ProductSheet';
+import Icon from '../../components/ui/Icon';
 
 export default function MenuView() {
   const { agregar } = useCart();
@@ -35,74 +35,74 @@ export default function MenuView() {
   const handleAgregar = (p, cantidad, notas) => {
     agregar({ productoId: p.id, nombre: p.nombre, precio: p.precio, imagen: p.imagen, stock: p.stock }, cantidad, notas);
     setSeleccionado(null);
-    setAviso(`✓ ${p.nombre} agregado`);
+    setAviso(`${p.nombre} agregado`);
     setTimeout(() => setAviso(''), 1800);
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 lg:gap-8 py-1">
-      <aside className="lg:w-60 shrink-0 lg:sticky lg:top-20 lg:self-start space-y-3">
-        <div className="relative">
+    <div className="space-y-6 py-1">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-cafe-ink">Nuestro Menú</h1>
+          <p className="text-sm text-stone-500 mt-1">
+            Explora nuestras especialidades artesanales.
+            <span className="ml-2 text-xs font-medium text-cafe-oscuro bg-cafe-mist px-2 py-0.5 rounded-full tabular-nums">{filtrados.length}</span>
+          </p>
+        </div>
+        <div className="relative w-full sm:w-72">
           <input
-            type="search" placeholder="Buscar tu café o postre..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-white text-sm shadow-card focus:outline-none focus:ring-2 focus:ring-cafe-brand/30 bg-cafe-foam"
+            type="search" placeholder="Buscar tu café o postre" value={busqueda} onChange={(e) => setBusqueda(e.target.value)}
+            className="w-full h-11 pl-10 pr-4 rounded-lg border border-cafe-sand text-sm bg-white placeholder:text-stone-400 focus:outline-none focus:border-cafe-brand focus:ring-2 focus:ring-cafe-brand/15"
           />
-          <svg viewBox="0 0 24 24" className="absolute left-4 top-3.5 w-5 h-5 text-stone-400" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" /><path d="M16 16.5 20 20.5" strokeLinecap="round" />
-          </svg>
+          <span className="absolute left-3.5 top-3.5 text-stone-400 pointer-events-none"><Icon name="search" className="w-4 h-4" /></span>
         </div>
-        <h2 className="hidden lg:block text-[11px] font-bold uppercase tracking-widest text-stone-400 px-1">Categorías</h2>
-        <nav className="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
-          {categorias.map((c) => (
-            <button
-              key={c} onClick={() => setCategoria(c)}
-              className={`shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer ${categoria === c ? 'bg-cafe-dark text-white shadow-card' : 'bg-cafe-foam text-cafe-oscuro shadow-card lg:shadow-none hover:bg-cafe-sand/70'}`}
-            >
-              <span>{c === 'Todos' ? 'Todos' : c}</span>
-              <span>{c === 'Todos' ? '✨' : BRAND.categoryIcons[c] || BRAND.defaultCategoryIcon}</span>
-            </button>
-          ))}
-        </nav>
-      </aside>
+      </div>
 
-      <section className="flex-1 min-w-0">
-        <div className="flex items-end justify-between mb-4">
-          <div>
-            <h1 className="font-display text-3xl md:text-4xl text-cafe-ink">Nuestro Menú</h1>
-            <p className="text-xs text-stone-500 mt-1">Explora nuestras especialidades artesanales.</p>
-          </div>
-          <span className="text-xs font-extrabold text-cafe-dark bg-cafe-sand px-3 py-1 rounded-full">{filtrados.length}</span>
-        </div>
+      <nav className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-1" aria-label="Categorías">
+        {categorias.map((c) => (
+          <button
+            key={c} onClick={() => setCategoria(c)}
+            className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer ${categoria === c ? 'bg-cafe-brand border-cafe-brand text-white' : 'bg-white border-cafe-sand text-cafe-oscuro hover:border-stone-300'}`}
+          >
+            {c}
+          </button>
+        ))}
+      </nav>
 
+      <section>
         {cargando ? (
-          <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-[1.35rem] overflow-hidden bg-cafe-foam shadow-card animate-pulse">
-                <div className="aspect-[5/4] bg-cafe-sand" />
-                <div className="p-3.5 space-y-2">
-                  <div className="h-2 w-16 rounded-full bg-cafe-sand" />
-                  <div className="h-3 w-3/4 rounded-full bg-cafe-sand" />
-                  <div className="h-3 w-1/3 rounded-full bg-cafe-sand" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="rounded-xl overflow-hidden bg-white border border-cafe-sand animate-pulse">
+                <div className="aspect-[4/3] bg-cafe-mist" />
+                <div className="p-3.5 space-y-2.5">
+                  <div className="h-2.5 w-16 rounded-full bg-cafe-mist" />
+                  <div className="h-3.5 w-3/4 rounded-full bg-cafe-mist" />
+                  <div className="h-3.5 w-1/3 rounded-full bg-cafe-mist" />
                 </div>
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="p-8 text-center bg-red-50 rounded-3xl border border-red-100 text-red-700 text-sm">⚠️ {error}</div>
+          <div className="p-8 text-center bg-red-50 rounded-xl border border-red-200 text-red-700 text-sm">{error}</div>
         ) : filtrados.length === 0 ? (
-          <div className="p-10 text-center bg-cafe-foam rounded-3xl shadow-card">
-            <p className="font-bold text-cafe-ink">No encontramos coincidencias.</p>
-            <p className="text-xs text-stone-400 mt-1">Prueba otra categoría o término de búsqueda.</p>
+          <div className="p-12 text-center bg-white rounded-xl border border-cafe-sand">
+            <p className="font-semibold text-cafe-ink">No encontramos coincidencias.</p>
+            <p className="text-sm text-stone-500 mt-1">Prueba otra categoría o término de búsqueda.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
             {filtrados.map((p) => <ProductCard key={p.id} producto={p} onSelect={setSeleccionado} />)}
           </div>
         )}
       </section>
 
       {seleccionado && <ProductSheet key={seleccionado.id} producto={seleccionado} onClose={() => setSeleccionado(null)} onAgregar={handleAgregar} />}
-      {aviso && <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-cafe-ink text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-float animate-fadeIn">{aviso}</div>}
+      {aviso && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-cafe-ink text-white text-sm font-medium pl-3.5 pr-5 py-2.5 rounded-full shadow-float animate-fadeIn flex items-center gap-2">
+          <Icon name="check" className="w-4 h-4 text-cafe-accent" /> {aviso}
+        </div>
+      )}
     </div>
   );
 }

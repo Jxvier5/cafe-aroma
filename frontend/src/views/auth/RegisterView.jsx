@@ -36,24 +36,37 @@ export default function RegisterView() {
   };
 
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-cafe-crema p-4">
-      <div className="w-full max-w-md bg-cafe-foam rounded-[1.75rem] shadow-float p-6 sm:p-8">
-        <div className="mb-6">
-          <img src={BRAND.logo} alt="" className="w-12 h-12 rounded-2xl" />
-          <h1 className="font-display text-3xl text-cafe-ink mt-4">Crea tu cuenta</h1>
-          <p className="text-sm text-stone-500 mt-1">Guarda tu historial y pide más rápido</p>
+    <div className="relative min-h-dvh bg-cafe-ink text-white overflow-hidden">
+      <img src={BRAND.hero.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-cafe-ink via-cafe-ink/85 to-cafe-ink/50" />
+
+      <div className="relative min-h-dvh max-w-6xl mx-auto px-5 py-8 lg:py-12 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div className="hidden lg:block max-w-lg">
+          <img src={BRAND.logo} alt="" className="w-12 h-12 rounded-xl mb-8" />
+          <p className="text-cafe-accent text-sm font-medium">{BRAND.slogan}</p>
+          <h2 className="text-5xl font-semibold tracking-tight leading-[1.08] mt-3">Pide más rápido, sin filas</h2>
+          <span className="block w-14 h-1 rounded-full bg-cafe-brand mt-6" />
+          <p className="text-white/75 mt-5 text-lg leading-relaxed">Crea tu cuenta para guardar tu historial y seguir cada pedido hasta que esté listo.</p>
         </div>
-        {error && <div className="mb-4 bg-red-50 text-red-600 text-xs font-semibold p-3 rounded-2xl border border-red-100">⚠️ {error}</div>}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input label="Nombre completo" autoComplete="name" value={f.Nombre} onChange={set('Nombre')} disabled={cargando} required />
-          <Input label="Correo" type="email" autoComplete="email" value={f.Correo} onChange={set('Correo')} disabled={cargando} required />
-          <Input label={`Contraseña (mín. ${BRAND.passwordMinLength}, letras y números)`} type="password" autoComplete="new-password" value={f.Contrasena} onChange={set('Contrasena')} disabled={cargando} required />
-          <Input label="Confirmar contraseña" type="password" autoComplete="new-password" value={f.Confirmar} onChange={set('Confirmar')} disabled={cargando} required />
-          <Button type="submit" disabled={cargando} className="w-full h-12 rounded-full">{cargando ? 'Creando cuenta...' : 'Registrarme'}</Button>
-        </form>
-        <p className="text-center text-xs text-stone-500 mt-6">
-          ¿Ya tienes cuenta? <Link to="/login" state={state} className="font-bold text-cafe-brand hover:underline">Inicia sesión</Link>
-        </p>
+
+        <div className="w-full max-w-md mx-auto lg:mx-0 lg:justify-self-end bg-cafe-ink/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-float">
+          <div className="mb-6">
+            <img src={BRAND.logo} alt="" className="w-11 h-11 rounded-xl lg:hidden mb-4" />
+            <h1 className="text-2xl font-semibold tracking-tight">Crea tu cuenta</h1>
+            <p className="text-sm text-white/55 mt-1">Guarda tu historial y pide más rápido</p>
+          </div>
+          {error && <div className="mb-4 bg-red-500/10 text-red-200 text-sm p-3 rounded-lg border border-red-400/30">{error}</div>}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input tone="dark" label="Nombre completo" autoComplete="name" value={f.Nombre} onChange={set('Nombre')} disabled={cargando} required />
+            <Input tone="dark" label="Correo" type="email" autoComplete="email" value={f.Correo} onChange={set('Correo')} disabled={cargando} required />
+            <Input tone="dark" label={`Contraseña (mín. ${BRAND.passwordMinLength}, letras y números)`} type="password" autoComplete="new-password" value={f.Contrasena} onChange={set('Contrasena')} disabled={cargando} required />
+            <Input tone="dark" label="Confirmar contraseña" type="password" autoComplete="new-password" value={f.Confirmar} onChange={set('Confirmar')} disabled={cargando} required />
+            <Button type="submit" disabled={cargando} className="w-full h-12 rounded-full">{cargando ? 'Creando cuenta...' : 'Registrarme'}</Button>
+          </form>
+          <p className="text-center text-sm text-white/55 mt-6">
+            ¿Ya tienes cuenta? <Link to="/login" state={state} className="font-semibold text-cafe-accent hover:underline">Inicia sesión</Link>
+          </p>
+        </div>
       </div>
     </div>
   );

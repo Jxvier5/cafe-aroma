@@ -10,10 +10,10 @@ export function AdminPedidosPage() {
   const d = useOutletContext();
   return (
     <div className="space-y-4 md:space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6">
-        <Card title="Ventas del Día" value={formatearDinero(d.ventasHoy)} icon="💰" description="Pedidos entregados hoy" />
-        <Card title="Órdenes Activas" value={d.ordenesActivas} icon="🔥" description="En cola o preparación" />
-        <Card title="Bajo Stock" value={d.bajoStock} icon="⚠️" description={`${d.bajoStock} productos críticos`} />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-5">
+        <Card title="Ventas del día" value={formatearDinero(d.ventasHoy)} icon="wallet" description="Pedidos entregados hoy" />
+        <Card title="Órdenes activas" value={d.ordenesActivas} icon="activity" description="En cola o preparación" />
+        <Card title="Bajo stock" value={d.bajoStock} icon="alert" description={`${d.bajoStock} productos críticos`} />
       </div>
       <PedidosView pedidos={d.pedidos} onPedidoActualizado={d.recargarPedidos} />
     </div>

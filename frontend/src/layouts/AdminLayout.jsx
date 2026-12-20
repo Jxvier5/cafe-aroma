@@ -5,10 +5,10 @@ import { useDashboardData } from '../hooks/useDashboardData';
 import LoadingScreen from '../components/common/LoadingScreen';
 
 export const ADMIN_LINKS = [
-  { to: '/admin', etiqueta: 'Pedidos', icono: '📋', end: true },
-  { to: '/admin/productos', etiqueta: 'Productos', icono: '☕' },
-  { to: '/admin/registros', etiqueta: 'Registros', icono: '🍩' },
-  { to: '/admin/usuarios', etiqueta: 'Equipo', icono: '👥' },
+  { to: '/admin', etiqueta: 'Pedidos', icono: 'clipboard', end: true },
+  { to: '/admin/productos', etiqueta: 'Productos', icono: 'cup' },
+  { to: '/admin/registros', etiqueta: 'Registros', icono: 'archive' },
+  { to: '/admin/usuarios', etiqueta: 'Equipo', icono: 'users' },
 ];
 
 export default function AdminLayout() {

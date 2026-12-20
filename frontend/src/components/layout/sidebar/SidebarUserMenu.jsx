@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect, useCallback } from 'react';
 import { obtenerPerfil, formatearUrlImagen } from '../../../services/perfil';
+import Icon from '../../ui/Icon';
 
 export default function SidebarUserMenu({ perfilPath = '/perfil', onLogout }) {  
   const navigate = useNavigate();
@@ -69,27 +70,27 @@ export default function SidebarUserMenu({ perfilPath = '/perfil', onLogout }) {
   };
 
   return (
-    <div className="p-4 border-t border-gray-100 relative">
+    <div className="p-4 border-t border-white/10 relative">
       {/* MENÚ DESPLEGABLE FLOTANTE */}
       {menuAbierto && (
-        <div className="absolute bottom-16 left-4 right-4 bg-white border border-gray-200 rounded-xl shadow-xl p-1.5 z-50 transition-all">
+        <div className="absolute bottom-[4.75rem] left-4 right-4 bg-white border border-cafe-sand rounded-xl shadow-float p-1.5 z-50">
           <button 
             onClick={() => {
               navigate(perfilPath);              
               setMenuAbierto(false);
             }}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-gray-600 hover:bg-gray-50 rounded-lg transition-colors text-left cursor-pointer font-medium"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-cafe-oscuro hover:bg-cafe-mist rounded-lg transition-colors text-left cursor-pointer"
           >
-            <span className="text-sm">👤</span> Ver Perfil
+            <Icon name="user" className="w-4 h-4 text-stone-500" /> Ver perfil
           </button>
           
-          <hr className="my-1 border-gray-100" />
+          <hr className="my-1 border-cafe-sand" />
           
           <button 
             onClick={ejecutarSalida}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-red-600 hover:bg-red-50 rounded-lg transition-colors text-left font-bold cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors text-left font-medium cursor-pointer"
           >
-            <span className="text-sm">🚪</span> Cerrar Sesión
+            <Icon name="logout" className="w-4 h-4" /> Cerrar sesión
           </button>
         </div>
       )}
@@ -97,13 +98,13 @@ export default function SidebarUserMenu({ perfilPath = '/perfil', onLogout }) {
       {/* TARJETA DE USUARIO INTERACTIVA */}
       <div 
         onClick={() => setMenuAbierto(!menuAbierto)}
-        className={`p-2 rounded-xl flex items-center justify-between cursor-pointer transition-all select-none ${
-          menuAbierto ? 'bg-gray-100' : 'bg-gray-50/50 hover:bg-gray-100/70'
+        className={`p-2 rounded-lg flex items-center justify-between cursor-pointer transition-colors select-none ${
+          menuAbierto ? 'bg-white/10' : 'hover:bg-white/5'
         }`}
       >
-        <div className="flex items-center space-x-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           {/* AVATAR: FOTO O INICIALES */}
-          <div className="w-8 h-8 rounded-full bg-[#5c4028] text-white flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
+          <div className="w-9 h-9 rounded-full bg-cafe-brand text-white flex items-center justify-center font-semibold text-xs shrink-0 overflow-hidden">
             {fotoUrl ? (
               <img 
                 src={fotoUrl} 
@@ -116,14 +117,12 @@ export default function SidebarUserMenu({ perfilPath = '/perfil', onLogout }) {
           </div>
 
           <div className="min-w-0">
-            <p className="text-xs font-bold text-gray-700 truncate">{nombreUsuario}</p>
-            <p className="text-[10px] text-gray-400 capitalize truncate">{rolUsuario}</p>
+            <p className="text-sm font-medium text-white truncate">{nombreUsuario}</p>
+            <p className="text-xs text-white/45 capitalize truncate">{rolUsuario}</p>
           </div>
         </div>
 
-        <span className={`text-gray-400 text-[10px] font-bold transition-transform duration-200 ${menuAbierto ? 'rotate-180' : ''}`}>
-          ▲
-        </span>
+        <Icon name="chevronDown" className={`w-4 h-4 text-white/45 transition-transform duration-200 ${menuAbierto ? 'rotate-180' : ''}`} />
       </div>
     </div>
   );

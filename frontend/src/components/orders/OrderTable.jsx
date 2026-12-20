@@ -3,9 +3,11 @@ import React from 'react';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
 import Select from '../ui/Select';
+import Icon from '../ui/Icon';
+import Pagination from '../ui/Pagination';
 import OrderDetailsModal from './OrderDetailsModal';
 import { useOrderTable } from '../../hooks/useOrderTable';
-import { SIGUIENTES, ICONO_ESTADO, varianteEstado } from '../../utils/estados';
+import { SIGUIENTES, varianteEstado } from '../../utils/estados';
 
 export default function OrderTable({ pedidos, onPedidoActualizado }) {
   const { state, actions } = useOrderTable(pedidos, onPedidoActualizado);
@@ -18,36 +20,36 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white rounded-xl border border-cafe-sand shadow-card overflow-hidden flex flex-col">
       {/* HEADER / FILTROS */}
-      <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gray-50/50">
-        <h3 className="font-semibold text-gray-700">Últimas Transacciones</h3>
+      <div className="px-4 sm:px-6 py-4 border-b border-cafe-sand flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h3 className="font-semibold text-cafe-ink">Últimas transacciones</h3>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <div className="relative shadow-sm w-full sm:w-64 h-10">
-            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">🔍</span>
+          <div className="relative w-full sm:w-72 h-10">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-stone-400"><Icon name="search" className="w-4 h-4" /></span>
             <input
               type="text"
-              placeholder="Buscar por ID, N° o Cliente..."
+              placeholder="Buscar por ID, N° o cliente"
               value={state.busqueda}
               onChange={(e) => actions.setBusqueda(e.target.value)}
-              className="w-full h-full pl-9 pr-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#4a3728]"
+              className="w-full h-full pl-9 pr-3 text-sm bg-white border border-cafe-sand rounded-lg placeholder:text-stone-400 focus:outline-none focus:border-cafe-brand focus:ring-2 focus:ring-cafe-brand/15"
             />
           </div>
 
           <select
             value={state.estadoSeleccionado}
             onChange={(e) => actions.setEstadoSeleccionado(e.target.value)}
-            className="h-10 px-3 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium transition-colors focus:outline-none focus:border-[#4a3728] cursor-pointer"
+            className="h-10 px-3 bg-white text-cafe-oscuro border border-cafe-sand rounded-lg text-sm focus:outline-none focus:border-cafe-brand focus:ring-2 focus:ring-cafe-brand/15 cursor-pointer"
           >
-            <option value="Activos">🔥 Pedidos Activos (Cola)</option>
-            <option value="Todos">📋 Todos los Pedidos</option>
+            <option value="Activos">Pedidos activos (cola)</option>
+            <option value="Todos">Todos los pedidos</option>
             <option disabled className="text-gray-300">────────────────</option>
-            <option value="Pendiente">⏳ Pendientes</option>
-            <option value="Preparando">👨‍🍳 En Cocina</option>
-            <option value="Listo">☕ Listos</option>
-            <option value="Entregado">✅ Entregados</option>
-            <option value="Cancelado">❌ Cancelados</option>
+            <option value="Pendiente">Pendientes</option>
+            <option value="Preparando">En cocina</option>
+            <option value="Listo">Listos</option>
+            <option value="Entregado">Entregados</option>
+            <option value="Cancelado">Cancelados</option>
           </select>
         </div>
       </div>
@@ -56,55 +58,56 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-gray-200 text-xs font-semibold text-gray-400 uppercase bg-gray-50/70 tracking-wider">
-              <th className="py-3.5 px-6">ID Pedido</th>
-              <th className="py-3.5 px-6">Cliente</th>
-              <th className="py-3.5 px-6">Fecha/Hora</th>
-              <th className="py-3.5 px-6">Total</th>
-              <th className="py-3.5 px-6">Estado</th>
-              <th className="py-3.5 px-6 text-center">Acciones</th>
+            <tr className="border-b border-cafe-sand text-sm font-medium text-stone-500 bg-cafe-crema">
+              <th className="py-3 px-6 font-medium">ID pedido</th>
+              <th className="py-3 px-6 font-medium">Cliente</th>
+              <th className="py-3 px-6 font-medium">Fecha y hora</th>
+              <th className="py-3 px-6 font-medium">Total</th>
+              <th className="py-3 px-6 font-medium">Estado</th>
+              <th className="py-3 px-6 font-medium text-center">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-sm">
+          <tbody className="divide-y divide-cafe-sand/70 text-sm">
             {state.pedidosPaginados.length === 0 ? (
               <tr>
-                <td colSpan="6" className="py-8 text-center text-gray-400 font-medium bg-gray-50/10">
-                  No hay pedidos en este momento. 🎉
+                <td colSpan="6" className="py-12 text-center text-stone-400">
+                  No hay pedidos en este momento.
                 </td>
               </tr>
             ) : (
               state.pedidosPaginados.map((pedido) => (
-                <tr key={pedido.id} className="hover:bg-[#FAFAFA] transition-colors duration-150">
-                  <td className="py-4 px-6 font-mono font-medium text-gray-600">{pedido.NumPedido || `N° 00${pedido.id}`}</td>
-                  <td className="py-4 px-6 font-medium text-gray-800">{pedido.Cliente_Nombre || `Cliente #${pedido.Cliente_ID}`}</td>
-                  <td className="py-4 px-6 text-gray-400">{formatearFecha(pedido.Fecha)}</td>
-                  <td className="py-4 px-6 font-semibold text-gray-700">${parseFloat(pedido.PrecioTotal || 0).toFixed(2)}</td>
-                  <td className="py-4 px-6">
+                <tr key={pedido.id} className="hover:bg-cafe-crema transition-colors">
+                  <td className="py-3.5 px-6 font-mono text-[13px] font-medium text-cafe-oscuro">{pedido.NumPedido || `N° 00${pedido.id}`}</td>
+                  <td className="py-3.5 px-6 font-medium text-cafe-ink">{pedido.Cliente_Nombre || `Cliente #${pedido.Cliente_ID}`}</td>
+                  <td className="py-3.5 px-6 text-stone-500">{formatearFecha(pedido.Fecha)}</td>
+                  <td className="py-3.5 px-6 font-semibold text-cafe-ink tabular-nums">${parseFloat(pedido.PrecioTotal || 0).toFixed(2)}</td>
+                  <td className="py-3.5 px-6">
                     <Badge variant={varianteEstado(pedido.Estado)}>{pedido.Estado || 'Pendiente'}</Badge>
                   </td>
-                  <td className="py-4 px-6 text-center relative">
+                  <td className="py-3.5 px-6 text-center relative">
                     <button
                       onClick={() => actions.setMenuAbierto(state.menuAbierto === pedido.id ? null : pedido.id)}
-                      className="text-gray-400 hover:text-gray-700 p-1 rounded-md hover:bg-gray-100 font-bold transition-colors cursor-pointer"
+                      className="w-8 h-8 inline-flex items-center justify-center text-stone-400 hover:text-cafe-ink rounded-lg hover:bg-cafe-mist transition-colors cursor-pointer"
+                      aria-label="Acciones del pedido"
                     >
-                      ⋮
+                      <Icon name="more" className="w-5 h-5" />
                     </button>
 
                     {state.menuAbierto === pedido.id && (
                       <>
                         <div className="fixed inset-0 z-10" onClick={() => actions.setMenuAbierto(null)}></div>
-                        <div className="absolute right-12 top-2 w-36 bg-white rounded-lg border border-gray-200 shadow-lg py-1 z-20 text-left">
+                        <div className="absolute right-12 top-2 w-44 bg-white rounded-lg border border-cafe-sand shadow-float p-1 z-20 text-left">
                           <button
-                            className="w-full px-3 py-1.5 text-xs text-gray-700 hover:bg-amber-50 hover:text-amber-900 flex items-center gap-1 transition-colors cursor-pointer font-medium"
+                            className="w-full px-3 py-2 text-sm text-cafe-oscuro hover:bg-cafe-mist rounded-md flex items-center gap-2 transition-colors cursor-pointer"
                             onClick={() => actions.abrirModal('detalles', pedido)}
                           >
-                            👁️ Ver Detalles
+                            <Icon name="eye" className="w-4 h-4 text-stone-500" /> Ver detalles
                           </button>
                           <button
-                            className="w-full px-3 py-1.5 text-xs text-gray-700 hover:bg-amber-50 hover:text-amber-900 flex items-center gap-1 transition-colors cursor-pointer font-medium"
+                            className="w-full px-3 py-2 text-sm text-cafe-oscuro hover:bg-cafe-mist rounded-md flex items-center gap-2 transition-colors cursor-pointer"
                             onClick={() => actions.abrirModal('estado', pedido)}
                           >
-                            ✏️ Cambiar Estado
+                            <Icon name="edit" className="w-4 h-4 text-stone-500" /> Cambiar estado
                           </button>
                         </div>
                       </>
@@ -118,18 +121,9 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
       </div>
 
       {/* FOOTER / PAGINACIÓN */}
-      <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/30 text-xs font-medium text-gray-500">
-        <div>
-          Mostrando {state.totalItems > 0 ? state.indiceInicial + 1 : 0} a {Math.min(state.indiceFinal, state.totalItems)} de {state.totalItems} pedidos
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button onClick={() => actions.setPaginaActual(1)} disabled={state.paginaValida === 1} className="p-2 border border-gray-200 rounded-md bg-white disabled:opacity-40 font-bold transition-colors cursor-pointer disabled:cursor-not-allowed">«</button>
-          <button onClick={() => actions.setPaginaActual((p) => Math.max(p - 1, 1))} disabled={state.paginaValida === 1} className="p-2 border border-gray-200 rounded-md bg-white disabled:opacity-40 font-bold transition-colors cursor-pointer disabled:cursor-not-allowed">‹</button>
-          <span className="px-3 py-1.5 bg-gray-100 rounded-md font-semibold text-gray-600">Pág. {state.paginaValida} de {state.totalPaginas}</span>
-          <button onClick={() => actions.setPaginaActual((p) => Math.min(p + 1, state.totalPaginas))} disabled={state.paginaValida === state.totalPaginas} className="p-2 border border-gray-200 rounded-md bg-white disabled:opacity-40 font-bold transition-colors cursor-pointer disabled:cursor-not-allowed">›</button>
-          <button onClick={() => actions.setPaginaActual(state.totalPaginas)} disabled={state.paginaValida === state.totalPaginas} className="p-2 border border-gray-200 rounded-md bg-white disabled:opacity-40 font-bold transition-colors cursor-pointer disabled:cursor-not-allowed">»</button>
-        </div>
-      </div>
+      <Pagination page={state.paginaValida} totalPages={state.totalPaginas} onChange={actions.setPaginaActual}>
+        Mostrando {state.totalItems > 0 ? state.indiceInicial + 1 : 0} a {Math.min(state.indiceFinal, state.totalItems)} de {state.totalItems} pedidos
+      </Pagination>
 
       {/* MODAL DETALLES */}
       {state.modalTipo === 'detalles' && (
@@ -139,32 +133,32 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
       {/* MODAL CAMBIO DE ESTADO */}
       {state.modalTipo === 'estado' && state.pedidoSeleccionado && (
         <div 
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-cafe-ink/55 z-50 flex items-center justify-center p-4 animate-fadeIn"
           onClick={actions.cerrarModal}
         >
           <div 
-            className="bg-white rounded-xl shadow-xl max-w-xs w-full overflow-hidden border border-gray-100 text-left"
+            className="bg-white rounded-xl shadow-float max-w-sm w-full overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5">
-              <h4 className="font-bold text-gray-800 text-base mb-1">Actualizar Estado</h4>
-              <p className="text-xs text-gray-400 font-mono mb-4">{state.pedidoSeleccionado.NumPedido}</p>
+              <h4 className="font-semibold text-cafe-ink text-base">Actualizar estado</h4>
+              <p className="text-sm text-stone-500 font-mono mt-0.5 mb-4">{state.pedidoSeleccionado.NumPedido}</p>
 
               <Select
-                label="NUEVO ESTADO DE PREPARACIÓN"
+                label="Nuevo estado de preparación"
                 value={state.nuevoEstado}
                 onChange={(e) => actions.setNuevoEstado(e.target.value)}
               >
                 <option value={state.pedidoSeleccionado.Estado}>
-                  {ICONO_ESTADO[state.pedidoSeleccionado.Estado]} {state.pedidoSeleccionado.Estado} (actual)
+                  {state.pedidoSeleccionado.Estado} (actual)
                 </option>
                 {(SIGUIENTES[state.pedidoSeleccionado.Estado] || []).map((e) => (
-                  <option key={e} value={e}>{ICONO_ESTADO[e]} {e}</option>
+                  <option key={e} value={e}>{e}</option>
                 ))}
               </Select>
             </div>
 
-            <div className="bg-gray-50 px-4 py-3 border-t border-gray-100 flex justify-end space-x-2">
+            <div className="bg-cafe-crema px-5 py-3 border-t border-cafe-sand flex justify-end gap-2">
               <Button variant="secondary" onClick={actions.cerrarModal}>
                 Regresar
               </Button>
@@ -172,7 +166,7 @@ export default function OrderTable({ pedidos, onPedidoActualizado }) {
                 onClick={actions.handleActualizarEstado} 
                 disabled={state.guardandoEstado}
               >
-                {state.guardandoEstado ? 'Guardando...' : 'Aplicar Estado'}
+                {state.guardandoEstado ? 'Guardando...' : 'Aplicar estado'}
               </Button>
             </div>
           </div>

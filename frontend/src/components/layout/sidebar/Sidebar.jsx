@@ -4,8 +4,8 @@ import SidebarUserMenu from './SidebarUserMenu';
 
 export default function Sidebar({ links, perfilPath, onLogout }) {
   return (
-    <aside className="w-64 h-full bg-white border-r border-gray-200 flex flex-col justify-between relative">
-      <div className="p-6">
+    <aside className="w-64 h-full bg-cafe-ink text-white flex flex-col justify-between relative">
+      <div className="p-5">
         <SidebarHeader />
         <SidebarNav links={links} />
       </div>

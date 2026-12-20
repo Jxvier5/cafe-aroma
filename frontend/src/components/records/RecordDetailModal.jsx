@@ -1,70 +1,72 @@
 // src/components/records/RecordDetailModal.jsx
 import React from 'react';
+import Icon from '../ui/Icon';
 
 export default function RecordDetailModal({ pedido, onClose, formatearDinero }) {
   if (!pedido) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-xl max-w-md w-full overflow-hidden border border-gray-100 text-left">
-        <div className="bg-[#4a3728] text-white p-4 flex justify-between items-center">
+    <div className="fixed inset-0 bg-cafe-ink/55 z-50 flex items-center justify-center p-4 animate-fadeIn">
+      <div className="bg-white rounded-xl shadow-float max-w-md w-full overflow-hidden text-left">
+        <div className="px-5 py-4 flex justify-between items-start border-b border-cafe-sand">
           <div>
-            <h4 className="font-bold text-base">Detalles del Historial</h4>
-            <p className="text-xs text-amber-200/80 font-mono mt-0.5">{pedido.codigo}</p>
+            <h4 className="font-semibold text-cafe-ink text-base">Detalles del historial</h4>
+            <p className="text-sm text-stone-500 font-mono mt-0.5">{pedido.codigo}</p>
           </div>
           <button 
             onClick={onClose}
-            className="text-white/70 hover:text-white font-medium text-lg cursor-pointer"
+            aria-label="Cerrar"
+            className="w-8 h-8 -mr-1.5 -mt-1 flex items-center justify-center rounded-lg text-stone-400 hover:text-cafe-ink hover:bg-cafe-mist cursor-pointer transition-colors"
           >
-            ✕
+            <Icon name="close" className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 max-h-[26rem] overflow-y-auto">
-          <div className="mb-4 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Atendido a</span>
-            <p className="text-gray-800 font-semibold text-sm">{pedido.cliente}</p>
+          <div className="mb-4">
+            <span className="text-xs text-stone-500 block">Atendido a</span>
+            <p className="text-cafe-ink font-medium text-sm mt-0.5">{pedido.cliente}</p>
           </div>
 
-          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Productos en la orden</span>
-          <div className="space-y-2.5 divide-y divide-gray-100">
+          <span className="text-xs text-stone-500 block mb-2">Productos en la orden</span>
+          <div className="divide-y divide-cafe-sand/70 border-y border-cafe-sand/70">
             {pedido.detalles.map((item) => (
-              <div key={item.id} className="flex justify-between items-center pt-2.5 first:pt-0">
+              <div key={item.id} className="flex justify-between items-center gap-3 py-3">
                 <div>
-                  <p className="text-gray-800 font-medium text-sm">
+                  <p className="text-cafe-ink font-medium text-sm">
                     {item.Producto_Nombre || `Producto #${item.Producto_ID}`}
                   </p>
-                  <p className="text-gray-400 text-xs mt-0.5">
+                  <p className="text-stone-500 text-xs mt-0.5">
                     {item.Cantidad} unidad{item.Cantidad > 1 ? 'es' : ''} x {formatearDinero(item.PrecioUnitario)}
                   </p>
                 </div>
-                <p className="text-gray-700 font-semibold text-sm">{formatearDinero(item.Subtotal)}</p>
+                <p className="text-cafe-ink font-semibold text-sm tabular-nums">{formatearDinero(item.Subtotal)}</p>
               </div>
             ))}
           </div>
 
-          <div className="border-t border-gray-200 mt-5 pt-3.5 space-y-1.5 text-xs text-gray-500">
+          <div className="mt-4 space-y-1.5 text-sm text-stone-500">
             <div className="flex justify-between">
-              <span>Subtotal:</span>
-              <span className="text-gray-700 font-medium">{formatearDinero(pedido.subtotal)}</span>
+              <span>Subtotal</span>
+              <span className="text-cafe-oscuro tabular-nums">{formatearDinero(pedido.subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span>Impuesto (7%):</span>
-              <span className="text-gray-700 font-medium">{formatearDinero(pedido.impuesto)}</span>
+              <span>Impuesto (7%)</span>
+              <span className="text-cafe-oscuro tabular-nums">{formatearDinero(pedido.impuesto)}</span>
             </div>
-            <div className="flex justify-between text-sm text-gray-800 font-bold border-t border-dashed border-gray-200 pt-2.5 mt-1">
-              <span>Total Neto:</span>
-              <span className="text-[#4a3728]">{formatearDinero(pedido.total)}</span>
+            <div className="flex justify-between text-base text-cafe-ink font-semibold pt-2 mt-1 border-t border-cafe-sand">
+              <span>Total neto</span>
+              <span className="tabular-nums">{formatearDinero(pedido.total)}</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-gray-50 px-4 py-3 border-t border-gray-100 flex justify-end">
+        <div className="bg-cafe-crema px-5 py-3 border-t border-cafe-sand flex justify-end">
           <button
             onClick={onClose}
-            className="bg-white border border-gray-300 text-gray-700 px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-gray-50 transition-colors cursor-pointer"
+            className="bg-white border border-cafe-sand text-cafe-oscuro px-4 py-2 rounded-lg text-sm font-semibold hover:bg-cafe-mist transition-colors cursor-pointer"
           >
-            Cerrar Ventana
+            Cerrar ventana
           </button>
         </div>
       </div>

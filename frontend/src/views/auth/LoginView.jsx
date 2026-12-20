@@ -31,34 +31,35 @@ export default function LoginView() {
   };
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-2 bg-cafe-crema">
-      <div className="relative hidden lg:block">
-        <img src={BRAND.hero.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-cafe-ink via-cafe-ink/40 to-cafe-ink/20" />
-        <div className="relative h-full flex flex-col justify-end p-12 text-white">
-          <img src={BRAND.logo} alt="" className="w-14 h-14 rounded-2xl mb-6" />
-          <p className="text-cafe-accent text-sm font-bold">{BRAND.slogan}</p>
-          <h2 className="font-display text-5xl mt-2 leading-tight">{BRAND.hero.title}</h2>
-          <p className="text-white/80 mt-3 max-w-md">{BRAND.hero.text}</p>
+    <div className="relative min-h-dvh bg-cafe-ink text-white overflow-hidden">
+      <img src={BRAND.hero.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-cafe-ink via-cafe-ink/85 to-cafe-ink/50" />
+
+      <div className="relative min-h-dvh max-w-6xl mx-auto px-5 py-8 lg:py-12 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div className="hidden lg:block max-w-lg">
+          <img src={BRAND.logo} alt="" className="w-12 h-12 rounded-xl mb-8" />
+          <p className="text-cafe-accent text-sm font-medium">{BRAND.slogan}</p>
+          <h2 className="text-5xl font-semibold tracking-tight leading-[1.08] mt-3">{BRAND.hero.title}</h2>
+          <span className="block w-14 h-1 rounded-full bg-cafe-brand mt-6" />
+          <p className="text-white/75 mt-5 text-lg leading-relaxed">{BRAND.hero.text}</p>
         </div>
-      </div>
-      <div className="min-h-dvh flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-cafe-foam rounded-[1.75rem] shadow-float p-6 sm:p-8">
-          <div className="text-center mb-7 lg:text-left">
-            <img src={BRAND.logo} alt="" className="w-14 h-14 rounded-2xl mx-auto lg:mx-0 lg:hidden" />
-            <h1 className="font-display text-3xl text-cafe-ink mt-3 lg:mt-0">{BRAND.name}</h1>
-            <p className="text-sm text-stone-500 mt-1">Inicia sesión para continuar</p>
+
+        <div className="w-full max-w-md mx-auto lg:mx-0 lg:justify-self-end bg-cafe-ink/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-float">
+          <div className="mb-7">
+            <img src={BRAND.logo} alt="" className="w-11 h-11 rounded-xl lg:hidden mb-4" />
+            <h1 className="text-2xl font-semibold tracking-tight">Bienvenido de vuelta</h1>
+            <p className="text-sm text-white/55 mt-1">Inicia sesión en tu cuenta de {BRAND.name}</p>
           </div>
-          {error && <div className="mb-4 bg-red-50 text-red-600 text-xs font-semibold p-3 rounded-2xl border border-red-100">⚠️ {error}</div>}
+          {error && <div className="mb-4 bg-red-500/10 text-red-200 text-sm p-3 rounded-lg border border-red-400/30">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-4">
-            <Input label="Correo" type="email" autoComplete="username" placeholder="tu@correo.com" value={correo} onChange={(e) => setCorreo(e.target.value)} required disabled={cargando} />
-            <Input label="Contraseña" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={cargando} />
+            <Input tone="dark" label="Correo" type="email" autoComplete="username" placeholder="tu@correo.com" value={correo} onChange={(e) => setCorreo(e.target.value)} required disabled={cargando} />
+            <Input tone="dark" label="Contraseña" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={cargando} />
             <Button type="submit" disabled={cargando} className="w-full h-12 rounded-full">{cargando ? 'Iniciando sesión...' : 'Entrar'}</Button>
           </form>
-          <p className="text-center text-xs text-stone-500 mt-6">
-            ¿Primera vez? <Link to="/registro" state={state} className="font-bold text-cafe-brand hover:underline">Crea tu cuenta</Link>
+          <p className="text-center text-sm text-white/55 mt-6">
+            ¿Primera vez? <Link to="/registro" state={state} className="font-semibold text-cafe-accent hover:underline">Crea tu cuenta</Link>
           </p>
-          <p className="text-center mt-3"><Link to="/" className="text-xs text-stone-400 hover:text-cafe-dark">← Volver al inicio</Link></p>
+          <p className="text-center mt-3"><Link to="/" className="text-sm text-white/40 hover:text-white/80 transition-colors">Volver al inicio</Link></p>
         </div>
       </div>
     </div>

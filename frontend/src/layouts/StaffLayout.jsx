@@ -3,8 +3,8 @@ import PanelShell from './PanelShell';
 import { useOrderQueue } from '../hooks/useOrderQueue';
 
 export const STAFF_LINKS = [
-  { to: '/staff', etiqueta: 'Cola', icono: '🔥', end: true },
-  { to: '/staff/stock', etiqueta: 'Stock', icono: '📦' },
+  { to: '/staff', etiqueta: 'Cola', icono: 'clipboard', end: true },
+  { to: '/staff/stock', etiqueta: 'Stock', icono: 'box' },
 ];
 
 export default function StaffLayout() {

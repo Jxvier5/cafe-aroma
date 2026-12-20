@@ -36,17 +36,18 @@ export const BRAND = {
 
   // --- Home ---
   hero: {
-    badge: '✨ Edición limitada',
+    badge: 'Edición limitada',
     title: 'Sabor artesanal en cada taza',
     text: 'Granos tostados a mano y bebidas preparadas al momento por nuestros baristas. Pide desde tu celular y retira sin filas.',
-    cta: 'Explorar el menú ☕',
+    cta: 'Explorar el menú',
     ctaSecondary: 'Ver mis pedidos',
     image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?q=80&w=1000',
   },
+  // `icono` usa los nombres de components/ui/Icon.jsx (leaf, bread, zap, cup, clock, pin…)
   benefits: [
-    { icono: '🌱', titulo: '100% granos orgánicos', texto: 'Cosechados de forma ética y sustentable.' },
-    { icono: '🥐', titulo: 'Panadería recién horneada', texto: 'Hecha cada mañana en nuestra cocina.' },
-    { icono: '⚡', titulo: 'Pick-up rápido', texto: 'Ordena desde la web y retira sin filas.' },
+    { icono: 'leaf', titulo: '100% granos orgánicos', texto: 'Cosechados de forma ética y sustentable.' },
+    { icono: 'bread', titulo: 'Panadería recién horneada', texto: 'Hecha cada mañana en nuestra cocina.' },
+    { icono: 'zap', titulo: 'Pick-up rápido', texto: 'Ordena desde la web y retira sin filas.' },
   ],
   banners: [
     { etiqueta: 'Recomendado', titulo: 'Cold Brew & espuma de vainilla', boton: 'Pedir Cold Brew', to: '/menu',
@@ -64,5 +65,5 @@ export const BRAND = {
 
   // --- Contacto / redes / pie ---
   contact: { email: 'hola@cafearoma.example', phone: '+507 6000-0000', instagram: 'https://instagram.com/cafearoma', whatsapp: 'https://wa.me/50760000000' },
-  footer: '© Café Aroma. Hecho con ☕ y cariño.',
+  footer: '© Café Aroma. Hecho con cariño.',
 };
