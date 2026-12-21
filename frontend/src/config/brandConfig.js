@@ -1,11 +1,10 @@
 // src/config/brandConfig.js
-// ✏️ AQUÍ se edita todo el contenido del sitio: textos, banners, sucursales, horarios, moneda, impuestos y links.
-// Ningún componente tiene textos de marca escritos a mano.
+// Aquí se edita todo el contenido del sitio: textos, banners, sucursales, horarios, moneda, impuestos y links.
 
 export const BRAND = {
   name: 'Café Aroma',
   emoji: '☕',
-  slogan: 'Café & panadería artesanal',
+  slogan: 'Los mejores cafés de toda Panamá',
   logo: '/logo.svg',
   placeholderImage: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400',
 
@@ -30,15 +29,15 @@ export const BRAND = {
 
   // --- Sucursales ---
   branches: [
-    { id: 'centro', nombre: 'Aroma Casco Antiguo', direccion: 'Calle 3ra, Casco Viejo, Ciudad de Panamá', horario: 'Lun–Dom · 7:00 am – 9:00 pm', telefono: '+507 6000-0001' },
-    { id: 'obarrio', nombre: 'Aroma Obarrio', direccion: 'Calle 50, Obarrio, Ciudad de Panamá', horario: 'Lun–Sáb · 6:30 am – 8:00 pm', telefono: '+507 6000-0002' },
+    { id: 'centro', nombre: 'Aroma Casco Antiguo', direccion: 'Calle 3ra, Casco Viejo, Ciudad de Panamá', horario: 'Lun–Dom · 7:00 am – 9:00 pm', telefono: '+507 6387-4291' },
+    { id: 'obarrio', nombre: 'Aroma Obarrio', direccion: 'Calle 50, Obarrio, Ciudad de Panamá', horario: 'Lun–Sáb · 6:30 am – 8:00 pm', telefono: '+507 6000-000' },
   ],
 
   // --- Home ---
   hero: {
     badge: 'Edición limitada',
-    title: 'Sabor artesanal en cada taza',
-    text: 'Granos tostados a mano y bebidas preparadas al momento por nuestros baristas. Pide desde tu celular y retira sin filas.',
+    title: 'Sabor Panameño en cada taza',
+    text: 'Granos tostados a mano y bebidas preparadas al momento por nuestros baristas. Pide desde la web y retira sin filas.',
     cta: 'Explorar el menú',
     ctaSecondary: 'Ver mis pedidos',
     image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?q=80&w=1000',
@@ -50,9 +49,9 @@ export const BRAND = {
     { icono: 'zap', titulo: 'Pick-up rápido', texto: 'Ordena desde la web y retira sin filas.' },
   ],
   banners: [
-    { etiqueta: 'Recomendado', titulo: 'Cold Brew & espuma de vainilla', boton: 'Pedir Cold Brew', to: '/menu',
+    { etiqueta: 'Recomendado', titulo: 'Cold Brew & espuma de vainilla', boton: 'Pedir', to: '/menu',
       imagen: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800' },
-    { etiqueta: 'Para acompañar', titulo: 'Croissants & panadería artesanal', boton: 'Ver panadería', to: '/menu',
+    { etiqueta: 'Para acompañar', titulo: 'Dulces & panadería artesanal', boton: 'Ver menú', to: '/menu',
       imagen: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800' },
   ],
 
@@ -60,10 +59,10 @@ export const BRAND = {
   checkout: {
     paymentNote: 'Pagas en la sucursal al retirar tu pedido.',
     pickupNote: 'Te avisaremos cuando tu pedido esté listo. Muestra tu número de pedido al retirar.',
-    namePlaceholder: 'Ej. Carlos',
+    namePlaceholder: 'Ej. Javier',
   },
 
   // --- Contacto / redes / pie ---
-  contact: { email: 'hola@cafearoma.example', phone: '+507 6000-0000', instagram: 'https://instagram.com/cafearoma', whatsapp: 'https://wa.me/50760000000' },
-  footer: '© Café Aroma. Hecho con cariño.',
+  contact: { email: 'hola@cafearoma.example', phone: '+507 6387-4291', instagram: 'https://instagram.com/cafearoma', whatsapp: 'https://wa.me/50763874291' },
+  footer: '© Café Aroma. Hecho con sabor Panameño.',
 };
